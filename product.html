@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product — The Beauty is You</title>
+  <meta name="description" content="Handmade bag by Iryna Rozlutska.">
+  <meta property="og:type" content="product">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="icon" href="../assets/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* ── Extra badge + out-of-stock styles ── */
+    .out-of-stock-badge {
+      position: absolute; bottom: 12px; left: 12px;
+      background: rgba(11,11,11,0.85);
+      border: 1px solid #333;
+      color: #8a8278;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 1px;
+    }
+    .sold-out-overlay {
+      position: absolute; inset: 0;
+      background: rgba(11,11,11,0.5);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .sold-out-text {
+      font-family: var(--font-serif);
+      font-size: 22px; font-style: italic; font-weight: 600;
+      color: rgba(237,232,223,0.5);
+      transform: rotate(-12deg);
+      border: 1px solid rgba(237,232,223,0.2);
+      padding: 6px 16px;
+    }
+    /* Gallery fade transition */
+    .product-main-image {
+      transition: opacity 0.25s ease;
+    }
+    .product-main-image.fading { opacity: 0; }
+    /* Not-found page */
+    .not-found {
+      min-height: 80vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 24px; text-align: center;
+      padding: calc(var(--nav-h) + 40px) var(--pad) 80px;
+    }
+    .not-found-title {
+      font-family: var(--font-serif);
+      font-size: clamp(56px, 10vw, 120px);
+      font-style: italic; font-weight: 600;
+      color: var(--text-muted);
+    }
+    .not-found-sub {
+      font-family: var(--font-sans);
+      font-size: 14px; color: var(--text-dim);
+    }
+  </style>
+</head>
+<body class="product-page">
+
+<!-- ═══════════════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════════════ -->
+<nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+  <a href="index.html" class="nav-logo" aria-label="The Beauty is You — home">·</a>
+
+  <ul class="nav-links" role="list">
+    <li><a href="index.html#about"   class="nav-link" data-i18n="nav.about">ABOUT</a></li>
+    <li><a href="index.html"         class="nav-link">HOME</a></li>
+    <li><a href="index.html#contact" class="nav-link" data-i18n="nav.contact">CONTACT</a></li>
+  </ul>
+
+  <div class="lang-switcher" role="group" aria-label="Language selector">
+    <button class="lang-btn" data-lang="ua" aria-label="Українська">UA</button>
+    <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
+    <button class="lang-btn" data-lang="pl" aria-label="Polski">PL</button>
+  </div>
+
+  <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true" role="dialog" aria-modal="true">
+  <ul class="mobile-nav-links" role="list">
+    <li><a href="index.html#about"   class="mobile-nav-link" data-i18n="nav.about">ABOUT</a></li>
+    <li><a href="index.html"         class="mobile-nav-link">HOME</a></li>
+    <li><a href="index.html#contact" class="mobile-nav-link" data-i18n="nav.contact">CONTACT</a></li>
+    <li><a href="products.html"      class="mobile-nav-link" data-i18n="nav.allProducts">ALL PRODUCTS</a></li>
+  </ul>
+  <div class="mobile-lang-switcher" role="group">
+    <button class="lang-btn" data-lang="ua">UA</button>
+    <button class="lang-btn" data-lang="en">EN</button>
+    <button class="lang-btn" data-lang="pl">PL</button>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     PRODUCT CONTENT (injected by JS)
+════════════════════════════════════════════════ -->
+<main id="product-main" aria-label="Product details"></main>
+
+
+<!-- ═══════════════════════════════════════════════
+     MORE PRODUCTS SECTION
+════════════════════════════════════════════════ -->
+<section class="products-section" id="related" aria-labelledby="related-heading" style="padding-top:0">
+  <div class="container">
+    <div class="section-header" data-animate>
+      <h2 class="section-title" id="related-heading" data-i18n="product.moreProducts">More Products</h2>
+      <a href="products.html" class="section-link" data-i18n="products.seeAll">See all</a>
+    </div>
+    <div class="products-grid" id="related-grid" role="list"></div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     FAQ
+════════════════════════════════════════════════ -->
+<section class="about-section" id="faq" style="border-top:1px solid var(--border)">
+  <div class="container">
+    <h3 class="section-title" style="margin-bottom:32px" data-i18n="faq.sectionTitle">FAQ</h3>
+    <div class="faq-container">
+      <div id="faq-list" role="list"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer class="footer" id="contact" role="contentinfo">
+  <div class="footer-main">
+    <a href="index.html" class="footer-logo" aria-label="Home">·</a>
+    <p class="footer-tagline" data-i18n="footer.tagline">Remember — The Beauty is always You!</p>
+    <div class="footer-social" id="footer-social" aria-label="Social media"></div>
+  </div>
+  <div class="footer-bottom">
+    <span data-i18n="footer.rights">© 2024 The Beauty is You. All rights reserved.</span>
+    <span data-i18n="footer.madeBy">Handmade in Poland</span>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════════════ -->
+<script src="js/products.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+<script>
+/* ──────────────────────────────────────────────────
+   Product page renderer
+────────────────────────────────────────────────── */
+(function () {
+  'use strict';
+
+  /* ── Helpers ─────────────────────────────────── */
+  function getSlug() {
+    const p = new URLSearchParams(window.location.search);
+    return p.get('slug') || '';
+  }
+
+  function str(obj, lang) {
+    if (!obj) return '';
+    return obj[lang] || obj.en || '';
+  }
+
+  /* ── Gallery ─────────────────────────────────── */
+  function initGallery(images) {
+    if (!images || !images.length) return;
+    const mainImg = document.getElementById('main-img');
+    const thumbs  = document.querySelectorAll('.product-thumb');
+
+    function switchTo(index) {
+      mainImg.classList.add('fading');
+      setTimeout(() => {
+        mainImg.src = images[index];
+        mainImg.classList.remove('fading');
+      }, 220);
+      thumbs.forEach((t, i) => t.classList.toggle('active', i === index));
+    }
+
+    thumbs.forEach((thumb, i) => {
+      thumb.addEventListener('click', () => switchTo(i));
+      thumb.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); switchTo(i); }
+      });
+    });
+
+    // Keyboard on main image
+    let current = 0;
+    document.addEventListener('keydown', e => {
+      if (!document.getElementById('main-img')) return;
+      if (e.key === 'ArrowRight') { current = (current + 1) % images.length; switchTo(current); }
+      if (e.key === 'ArrowLeft')  { current = (current - 1 + images.length) % images.length; switchTo(current); }
+    });
+  }
+
+  /* ── Buy buttons ─────────────────────────────── */
+  function buyButtonsHTML(product, lang) {
+    const pay24    = product.payment?.pay24Url;
+    const inpost   = product.payment?.inpostPayUrl;
+    const telegram = product.payment?.telegramUrl || 'https://t.me/irozlutska';
+    const inStock  = product.inStock !== false;
+
+    if (!inStock) {
+      return `
+        <div class="buy-buttons-stack">
+          <button class="btn btn-outline btn-full" disabled style="opacity:.45;cursor:not-allowed">
+            ${t('product.outOfStock', lang)}
+          </button>
+          <a href="${telegram}" target="_blank" rel="noopener" class="btn btn-outline btn-full">
+            ${t('product.orderTelegram', lang)}
+          </a>
+        </div>`;
+    }
+
+    const pay24Btn = pay24
+      ? `<a href="${pay24}" target="_blank" rel="noopener" class="btn btn-pay24 btn-full">
+           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+             <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"/>
+           </svg>
+           ${t('product.buyPay24', lang)}
+         </a>`
+      : '';
+
+    const inpostBtn = inpost
+      ? `<a href="${inpost}" target="_blank" rel="noopener" class="btn btn-inpost btn-full">
+           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+             <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/>
+           </svg>
+           ${t('product.buyInpost', lang)}
+         </a>`
+      : '';
+
+    const divider = (pay24Btn || inpostBtn)
+      ? `<div class="buy-divider"><span>${t('product.orContact', lang)}</span></div>`
+      : '';
+
+    return `
+      <div class="buy-buttons-stack">
+        ${pay24Btn}
+        ${inpostBtn}
+        ${divider}
+        <a href="${telegram}" target="_blank" rel="noopener" class="btn btn-telegram btn-full">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+          ${t('product.orderTelegram', lang)}
+        </a>
+      </div>`;
+  }
+
+  /* ── Gallery HTML ────────────────────────────── */
+  function galleryHTML(images, name) {
+    if (!images || !images.length) {
+      return `
+        <div class="product-gallery">
+          <div class="product-main-image placeholder" style="display:flex;align-items:center;justify-content:center">
+            <span style="font-family:var(--font-serif);font-style:italic;color:var(--text-muted);font-size:18px">${name}</span>
+          </div>
+        </div>`;
+    }
+
+    const thumbsHTML = images.length > 1
+      ? `<div class="product-thumbs" role="list" aria-label="Product photos">
+           ${images.map((src, i) => `
+             <img class="product-thumb${i === 0 ? ' active' : ''}"
+                  src="${src}" alt="View ${i + 1}"
+                  loading="lazy" tabindex="0" role="listitem"
+                  onerror="this.style.display='none'">`).join('')}
+         </div>`
+      : '';
+
+    return `
+      <div class="product-gallery">
+        <img id="main-img"
+             class="product-main-image"
+             src="${images[0]}"
+             alt="${name}"
+             onerror="this.style.background='linear-gradient(145deg,#181818,#0d0d0d)'">
+        ${thumbsHTML}
+      </div>`;
+  }
+
+  /* ── Details table ───────────────────────────── */
+  function detailsHTML(product, lang) {
+    const d = product.details || {};
+    const rows = [
+      ['material', t('product.material', lang)],
+      ['colors',   t('product.colors',   lang)],
+      ['metal',    t('product.metal',    lang)],
+      ['size',     t('product.size',     lang)],
+      ['country',  t('product.country',  lang)],
+    ]
+    .filter(([key]) => d[key])
+    .map(([key, label]) => `
+      <div class="detail-row">
+        <span class="detail-label">${label}</span>
+        <span class="detail-value">${str(d[key], lang)}</span>
+      </div>`).join('');
+
+    return `
+      <div class="info-divider"></div>
+      <p class="info-section-label">${t('product.detailsTitle', lang)}</p>
+      <div class="details-table">${rows}</div>`;
+  }
+
+  /* ── Main render ─────────────────────────────── */
+  function renderProduct(product, lang) {
+    const name  = str(product.name, lang);
+    const l1    = str(product.displayLine1, lang);
+    const l2    = str(product.displayLine2, lang);
+    const desc  = str(product.description, lang);
+    const care  = str(product.care, lang);
+    const price = formatPrice(product.price, product.currency || 'PLN');
+    const payNote = t('product.paymentNote', lang);
+
+    const html = `
+      <article class="product-hero" aria-label="${name}">
+
+        <!-- Left: gallery -->
+        ${galleryHTML(product.images, name)}
+
+        <!-- Right: info -->
+        <div class="product-info">
+
+          <a href="products.html" class="product-back-link" data-i18n="product.backToShop">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+              <path d="M9 6H3M5 3 2 6l3 3" stroke="currentColor" stroke-width="1.3"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            ${t('product.backToShop', lang)}
+          </a>
+
+          <h1 class="product-title">
+            <span class="product-title-line1">${l1}</span>
+            <span class="product-title-line2">${l2}</span>
+          </h1>
+
+          <!-- Details -->
+          ${detailsHTML(product, lang)}
+
+          <!-- Brand story -->
+          <div class="info-divider"></div>
+          <p class="info-section-label">${t('product.brandTitle', lang)}</p>
+          <p class="brand-text">${desc}</p>
+
+          <!-- Care -->
+          ${care ? `
+          <div class="info-divider"></div>
+          <p class="info-section-label">${t('product.careTitle', lang)}</p>
+          <p class="care-text">${care}</p>` : ''}
+
+          <!-- ── BUY SECTION ── -->
+          <div class="info-divider"></div>
+          <div class="buy-section">
+            <div class="price-display">${price}</div>
+            ${buyButtonsHTML(product, lang)}
+            ${payNote ? `<p class="payment-note">${payNote}</p>` : ''}
+          </div>
+
+        </div>
+      </article>`;
+
+    document.getElementById('product-main').innerHTML = html;
+
+    // Update page <title> and OG meta
+    document.title = `${name} — The Beauty is You`;
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.content = name + ' — The Beauty is You';
+
+    initGallery(product.images);
+    initScrollAnimations();
+  }
+
+  /* ── Related products ────────────────────────── */
+  function renderRelated(currentSlug, lang) {
+    const others = PRODUCTS.filter(p => p.slug !== currentSlug).slice(0, 4);
+    renderProductGrid('related-grid', others, lang);
+  }
+
+  /* ── Not found ───────────────────────────────── */
+  function renderNotFound() {
+    document.getElementById('product-main').innerHTML = `
+      <div class="not-found">
+        <p class="not-found-title">404</p>
+        <p class="not-found-sub">Product not found.</p>
+        <a href="products.html" class="btn btn-outline">Back to shop</a>
+      </div>`;
+  }
+
+  /* ── Boot ────────────────────────────────────── */
+  document.addEventListener('DOMContentLoaded', () => {
+    initApp();
+    renderFooterSocial('footer-social');
+
+    const slug    = getSlug();
+    const product = getProductBySlug(slug);
+
+    if (!product) {
+      renderNotFound();
+      document.getElementById('related').style.display = 'none';
+    } else {
+      const lang = getCurrentLang();
+      renderProduct(product, lang);
+      renderRelated(slug, lang);
+      renderFAQ('faq-list', lang);
+    }
+  });
+
+  /* Re-render when language changes */
+  window.onLangChange = function (lang) {
+    const product = getProductBySlug(getSlug());
+    if (!product) return;
+    renderProduct(product, lang);
+    renderRelated(product.slug, lang);
+    renderFAQ('faq-list', lang);
+  };
+
+}());
+</script>
+
+</body>
+</html>

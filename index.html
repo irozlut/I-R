@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Beauty is You — Handmade Bags by Iryna Rozlutska</title>
+  <meta name="description" content="Handmade bags by Iryna Rozlutska. Unique, one-of-a-kind crochet bags crafted with love in Poland.">
+  <meta property="og:title"       content="The Beauty is You">
+  <meta property="og:description" content="Handmade bags by Iryna Rozlutska. Crafted with love in Poland.">
+  <meta property="og:type"        content="website">
+  <meta name="theme-color"        content="#0b0b0b">
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════════════ -->
+<nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+  <a href="#home" class="nav-logo" aria-label="The Beauty is You — home">·</a>
+
+  <ul class="nav-links" role="list">
+    <li><a href="#about"   class="nav-link" data-i18n="nav.about">ABOUT</a></li>
+    <li><a href="#home"    class="nav-link">HOME</a></li>
+    <li><a href="#contact" class="nav-link" data-i18n="nav.contact">CONTACT</a></li>
+  </ul>
+
+  <div class="lang-switcher" role="group" aria-label="Language selector">
+    <button class="lang-btn" data-lang="ua" aria-label="Українська">UA</button>
+    <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
+    <button class="lang-btn" data-lang="pl" aria-label="Polski">PL</button>
+  </div>
+
+  <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu Overlay -->
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true" role="dialog" aria-modal="true">
+  <ul class="mobile-nav-links" role="list">
+    <li><a href="#about"       class="mobile-nav-link" data-i18n="nav.about">ABOUT</a></li>
+    <li><a href="#home"        class="mobile-nav-link">HOME</a></li>
+    <li><a href="#contact"     class="mobile-nav-link" data-i18n="nav.contact">CONTACT</a></li>
+    <li><a href="products.html" class="mobile-nav-link" data-i18n="nav.allProducts">ALL PRODUCTS</a></li>
+  </ul>
+  <div class="mobile-lang-switcher" role="group" aria-label="Language selector">
+    <button class="lang-btn" data-lang="ua">UA</button>
+    <button class="lang-btn" data-lang="en">EN</button>
+    <button class="lang-btn" data-lang="pl">PL</button>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════ -->
+<section class="hero" id="home" aria-label="Hero">
+  <div class="hero-images" id="hero-images" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <h1 class="hero-title" aria-label="The Beauty is You">
+      <span class="hero-line1" data-i18n="hero.line1">is You</span>
+      <span class="hero-line2" data-i18n="hero.line2">The Beauty</span>
+    </h1>
+
+    <div class="hero-cta">
+      <a href="#products" class="btn btn-outline" data-i18n="hero.shopNow">Shop Now</a>
+      <a href="product.html" class="btn btn-ghost" id="hero-product-btn">
+        <span data-i18n="hero.viewProduct">View Product</span>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.4"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     PRODUCTS SECTION
+════════════════════════════════════════════════ -->
+<section class="products-section" id="products" aria-labelledby="products-heading">
+  <div class="container">
+    <div class="section-header" data-animate>
+      <h2 class="section-title" id="products-heading" data-i18n="products.sectionTitle">More Products</h2>
+      <a href="products.html" class="section-link" data-i18n="products.seeAll">See all</a>
+    </div>
+
+    <div class="products-grid" id="home-grid" role="list" aria-label="Products"></div>
+
+    <div class="products-footer" data-animate>
+      <a href="products.html" class="btn btn-outline" data-i18n="products.seeAllProducts">
+        See all products
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     ABOUT + FAQ
+════════════════════════════════════════════════ -->
+<section class="about-section" id="about" aria-labelledby="about-heading">
+  <div class="container">
+
+    <div class="about-grid" data-animate>
+      <div>
+        <p class="about-label" data-i18n="about.label">About the creator</p>
+      </div>
+      <div>
+        <h2 class="about-title" id="about-heading" id="about-title"></h2>
+        <p class="about-body" id="about-text"></p>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div data-animate>
+      <h3 class="section-title" style="margin-bottom:32px" data-i18n="faq.sectionTitle">FAQ</h3>
+      <div class="faq-container">
+        <div id="faq-list" role="list"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER / CONTACT
+════════════════════════════════════════════════ -->
+<footer class="footer" id="contact" role="contentinfo">
+  <div class="footer-main">
+    <a href="#home" class="footer-logo" aria-label="Back to top">·</a>
+    <p class="footer-tagline" data-i18n="footer.tagline">
+      Remember — The Beauty is always You!
+    </p>
+    <div class="footer-social" id="footer-social" aria-label="Social media links"></div>
+  </div>
+
+  <div class="footer-bottom">
+    <span data-i18n="footer.rights">© 2024 The Beauty is You. All rights reserved.</span>
+    <span class="footer-credits" data-i18n="footer.madeBy">Handmade in Poland</span>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════════════ -->
+<script src="js/products.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    initApp();
+    initHeroImages();
+    renderProductGrid('home-grid', PRODUCTS.slice(0, 8));
+    renderAbout();
+    renderFAQ('faq-list');
+    renderFooterSocial('footer-social');
+  });
+
+  // Re-render dynamic sections when language changes
+  function onLangChange(lang) {
+    renderProductGrid('home-grid', PRODUCTS.slice(0, 8), lang);
+    renderAbout(lang);
+    renderFAQ('faq-list', lang);
+  }
+</script>
+
+</body>
+</html>
